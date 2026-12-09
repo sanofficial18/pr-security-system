@@ -21,12 +21,14 @@ import {
 import { useState } from "react";
 import "./App.css";
 import Reviews from "./components/Reviews";
+import Packages from "./components/Packages";
 
 const phone = "8591551921";
 const whatsapp = "918591551921";
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [enquiryType, setEnquiryType] = useState("General Enquiry");
 
   const services = [
     {
@@ -76,20 +78,22 @@ function App() {
       const location = formData.get("location");
       const service = formData.get("service");
       const requirements = formData.get("requirements");
+      const requestType = formData.get("requestType");
+      const visitDate = formData.get("visitDate");
 
       const message = `
       Hello PR Security System!
 
-      I would like to enquire about your services.
-
+      Request Type: ${requestType}
       Name: ${name}
       Mobile: ${mobile}
       Location: ${location}
       Service Required: ${service}
-      Requirements: ${requirements}
+      Preferred Visit Date: ${visitDate || "Not applicable"}
+      Additional Requirements: ${requirements || "Not specified"}
 
       Please contact me regarding this enquiry.
-        `;
+      `.trim();
 
         window.open(
           `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`,
@@ -129,7 +133,8 @@ function App() {
         </button>
 
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          {["Home", "About", "Services", "Projects", "Reviews", "Location", "Contact"].map((item) => (            <a
+          {["Home", "About", "Services", "Projects", "Reviews", "Packages", "Location", "Contact"].map((item) => (            
+            <a
               key={item}
               href={`#${item.toLowerCase()}`}
               onClick={() => setMenuOpen(false)}
@@ -379,8 +384,11 @@ function App() {
         </div>
       </section>
 
-    {/* CUSTOMER REVIEWS */}
-      <Reviews />
+      {/* CUSTOMER REVIEWS */}
+        <Reviews />
+
+      {/* CCTV PACKAGES */}
+        <Packages />
 
 
       {/* CUSTOMER ENQUIRY FORM */}
@@ -425,6 +433,23 @@ function App() {
               </div>
             </div>
 
+            <div className="form-group">
+              <label>What would you like to do? *</label>
+
+              <select
+                name="requestType"
+                value={enquiryType}
+                onChange={(e) => setEnquiryType(e.target.value)}
+                required
+              >
+                <option value="General Enquiry">General Enquiry</option>
+                <option value="Request a Site Visit">Request a Site Visit</option>
+                <option value="Request a Price Quotation">
+                  Request a Price Quotation
+                </option>
+              </select>
+            </div>
+
             <div className="form-row">
               <div className="form-group">
                 <label>Location *</label>
@@ -448,6 +473,19 @@ function App() {
                 </select>
               </div>
             </div>
+
+            {enquiryType === "Request a Site Visit" && (
+              <div className="form-group">
+                <label>Preferred Visit Date *</label>
+
+                <input
+                  type="date"
+                  name="visitDate"
+                  min={new Date().toLocaleDateString("en-CA")}
+                  required
+                />
+              </div>
+            )}
 
             <div className="form-group">
               <label>Additional Requirements</label>
