@@ -20,6 +20,7 @@ import {
 
 import { useState } from "react";
 import "./App.css";
+import Reviews from "./components/Reviews";
 
 const phone = "8591551921";
 const whatsapp = "918591551921";
@@ -128,7 +129,7 @@ function App() {
         </button>
 
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          {["Home", "About", "Services", "Projects", "Location", "Contact"].map((item) => (            <a
+          {["Home", "About", "Services", "Projects", "Reviews", "Location", "Contact"].map((item) => (            <a
               key={item}
               href={`#${item.toLowerCase()}`}
               onClick={() => setMenuOpen(false)}
@@ -377,6 +378,9 @@ function App() {
           </div>
         </div>
       </section>
+
+    {/* CUSTOMER REVIEWS */}
+      <Reviews />
 
 
       {/* CUSTOMER ENQUIRY FORM */}
