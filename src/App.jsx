@@ -18,10 +18,11 @@ import {
   X
 } from "lucide-react";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import Reviews from "./components/Reviews";
 import Packages from "./components/Packages";
+import FAQ from "./components/FAQ";
 
 const phone = "8591551921";
 const whatsapp = "918591551921";
@@ -29,6 +30,19 @@ const whatsapp = "918591551921";
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [enquiryType, setEnquiryType] = useState("General Enquiry");
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+  const handleScroll = () => {
+    setShowBackToTop(window.scrollY > 300);
+  };
+
+  window.addEventListener("scroll", handleScroll);
+
+  return () => {
+    window.removeEventListener("scroll", handleScroll);
+  };
+}, []);
 
   const services = [
     {
@@ -133,7 +147,7 @@ function App() {
         </button>
 
         <nav className={menuOpen ? "nav-links open" : "nav-links"}>
-          {["Home", "About", "Services", "Projects", "Reviews", "Packages", "Location", "Contact"].map((item) => (            
+          {["Home", "About", "Services", "Projects", "Reviews", "Packages", "FAQ","Location", "Contact"].map((item) => (            
             <a
               key={item}
               href={`#${item.toLowerCase()}`}
@@ -390,6 +404,11 @@ function App() {
       {/* CCTV PACKAGES */}
         <Packages />
 
+        <Reviews />
+        <Packages />
+        <FAQ />
+        <section className="enquiry-section" id="quote"></section>
+
 
       {/* CUSTOMER ENQUIRY FORM */}
       <section className="enquiry-section" id="quote">
@@ -639,6 +658,22 @@ function App() {
       >
         <MessageCircle size={27} />
       </button>
+
+        {showBackToTop && (
+          <button
+            className="back-to-top"
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+              })
+            }
+            aria-label="Back to top"
+            title="Back to top"
+          >
+            ↑
+          </button>
+        )}
 
     </div>
   );
