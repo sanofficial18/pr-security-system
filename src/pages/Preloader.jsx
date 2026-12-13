@@ -18,7 +18,7 @@ function Preloader() {
   return (
     <div className="preloader">
       <img
-        src="/pr-security-logo.png"
+        src="/pr-security-logo.webp"
         alt="PR Security System"
         className="preloader-logo"
       />

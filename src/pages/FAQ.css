@@ -65,6 +65,20 @@
   color: #102542;
   font-size: 16px;
   font-weight: 600;
+  transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.faq-question:hover {
+  color: #C93446;
+  padding-left: 30px;
+}
+
+.faq-question:hover svg {
+  transform: rotate(90deg);
+}
+
+.faq-question svg {
+  transition: transform 0.3s ease, color 0.3s ease;
 }
 
 .faq-question svg {

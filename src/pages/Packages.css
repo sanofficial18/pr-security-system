@@ -39,6 +39,7 @@
 
 .package-card {
   position: relative;
+  overflow: visible;
   background: white;
   padding: 35px 25px;
   border-radius: 15px;

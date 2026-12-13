@@ -1699,3 +1699,320 @@ button:active,
   box-shadow: 0 14px 35px rgba(16, 29, 51, 0.12);
   border-color: rgba(201, 52, 70, 0.35);
 }
+
+
+/* HERO TEXT REVEAL */
+
+.hero-content > * {
+  opacity: 0;
+  animation: heroReveal 0.9s ease forwards;
+}
+
+.hero-content > *:nth-child(1) {
+  animation-delay: 1.9s;
+}
+
+.hero-content > *:nth-child(2) {
+  animation-delay: 2.1s;
+}
+
+.hero-content > *:nth-child(3) {
+  animation-delay: 2.3s;
+}
+
+.hero-content > *:nth-child(4) {
+  animation-delay: 2.5s;
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* FLOATING HERO IMAGE */
+
+.surveillance-image-wrap {
+  animation: floatingImage 4s ease-in-out infinite;
+}
+
+@keyframes floatingImage {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+
+/* HERO IMAGE SHINE EFFECT */
+
+.surveillance-image-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.surveillance-image-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.18),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.8s ease;
+  pointer-events: none;
+}
+
+.surveillance-image-wrap:hover::after {
+  left: 150%;
+}
+
+
+/* SERVICE ICON HOVER ANIMATION */
+
+.service-card svg {
+  transition: transform 0.35s ease, color 0.35s ease;
+}
+
+.service-card:hover svg {
+  transform: translateY(-6px) rotate(-8deg);
+  color: #C93446;
+}
+
+
+/* NAVBAR LINK UNDERLINE ANIMATION */
+
+nav a {
+  position: relative;
+  text-decoration: none;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background: #C93446;
+  transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+
+/* WHATSAPP FLOATING PULSE */
+
+.whatsapp-float {
+  animation: whatsappPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes whatsappPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.35);
+  }
+
+  50% {
+    box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+  }
+}
+
+.whatsapp-float:hover {
+  animation-play-state: paused;
+}
+
+
+/* SERVICE CARD BORDER GLOW */
+
+.service-card {
+  position: relative;
+  transition: transform 0.35s ease,
+              box-shadow 0.35s ease,
+              border-color 0.35s ease;
+}
+
+.service-card:hover {
+  border-color: #C93446;
+  box-shadow:
+    0 0 0 1px rgba(201, 52, 70, 0.15),
+    0 12px 30px rgba(201, 52, 70, 0.12);
+}
+
+
+/* PREMIUM PACKAGE CARD SPOTLIGHT */
+
+.package-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s ease,
+              box-shadow 0.35s ease,
+              border-color 0.35s ease;
+}
+
+.package-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(201, 52, 70, 0.07),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+  pointer-events: none;
+}
+
+.package-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px rgba(16, 29, 51, 0.13);
+}
+
+.package-card:hover::before {
+  left: 150%;
+}
+
+
+/* CONTACT ITEM HOVER ANIMATION */
+
+.contact-item {
+  transition: transform 0.3s ease;
+  cursor: default;
+}
+
+.contact-item:hover {
+  transform: translateX(8px);
+}
+
+.contact-item > svg {
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.contact-item:hover > svg {
+  transform: scale(1.2);
+  color: #f2c46d;
+}
+
+.contact-item a {
+  transition: color 0.3s ease;
+}
+
+.contact-item a:hover {
+  color: #f2c46d;
+}
+
+
+
+/* React Router Navbar and Floating Button Fix */
+
+.mobile-menu-btn {
+  display: none;
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+/* Desktop navbar */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  color: var(--primary);
+  font-family: 'Outfit', sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+/* Mobile and tablet navbar */
+@media (max-width: 1100px) {
+  .mobile-menu-btn {
+    display: block;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+/* Floating WhatsApp button */
+.floating-whatsapp {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #20bd65;
+  color: white;
+  display: grid;
+  place-items: center;
+  z-index: 1000;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  animation: whatsappPulse 2.5s ease-in-out infinite;
+}
+
+.floating-whatsapp:hover {
+  transform: translateY(-4px);
+}
+
+@media (max-width: 600px) {
+  .floating-whatsapp {
+    right: 16px;
+    bottom: 20px;
+  }
+}
+
+.navbar-logo {
+  width: 48px;
+  height: 55px;
+  object-fit: contain;
+}
+
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: #101d33;
+  font-family: 'Outfit', sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+ @media (max-width: 600px) {
+  .logo {
+    font-size: 16px;
+    gap: 7px;
+  }
+
+  .navbar-logo {
+    width: 38px;
+    height: 45px;
+  }
+}

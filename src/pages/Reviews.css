@@ -110,9 +110,24 @@
 
   .reviews-empty-card {
     padding: 35px 20px;
-  }
+    transition: transform 0.35s ease, box-shadow 0.35s ease,
+                border-color 0.35s ease;
+  } 
+
+  .reviews-empty-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(201, 52, 70, 0.4);
+  box-shadow: 0 18px 40px rgba(15, 35, 65, 0.12);
+}
 
   .reviews-empty-card h3 {
     font-size: 20px;
   }
+}
+.reviews-star-icon {
+  transition: transform 0.4s ease;
+}
+
+.reviews-empty-card:hover .reviews-star-icon {
+  transform: rotate(12deg) scale(1.1);
 }
