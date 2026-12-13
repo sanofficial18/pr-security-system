@@ -23,6 +23,7 @@ import "./App.css";
 import Reviews from "./components/Reviews";
 import Packages from "./components/Packages";
 import FAQ from "./components/FAQ";
+import WhyChooseUs from "./components/WhyChooseUs";
 
 const phone = "8591551921";
 const whatsapp = "918591551921";
@@ -256,7 +257,10 @@ function App() {
             </div>
           ))}
         </div>
-      </section>
+
+    </section>
+
+    <WhyChooseUs />
 
       {/* SERVICES SECTION */}
       <section className="services section" id="services">
@@ -404,9 +408,7 @@ function App() {
       {/* CCTV PACKAGES */}
         <Packages />
 
-        <Reviews />
-        <Packages />
-        <FAQ />
+      <FAQ />
         <section className="enquiry-section" id="quote"></section>
 
 
