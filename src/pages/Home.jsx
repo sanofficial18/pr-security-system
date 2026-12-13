@@ -26,11 +26,11 @@ function Home() {
           YOUR SECURITY IS OUR PRIORITY
         </div>
 
-        <h1>
-          Protect What
-          <br />
-          <span>Matters Most.</span>
-        </h1>
+      <h1 className="hero-title">
+        Protect What
+        <br />
+        <span>Matters Most.</span>
+      </h1>
 
         <p>
           Reliable CCTV installation, repair and surveillance

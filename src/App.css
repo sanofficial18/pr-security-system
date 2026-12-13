@@ -3940,3 +3940,22 @@ h1, h2, h3 {
   background-color: var(--brand-ivory);
 }
 
+.hero .hero-content h1.hero-title {
+  color: #ffffff !important;
+}
+
+.hero .hero-content h1.hero-title span {
+  color: #E9425B !important;
+}
+
+.hero .hero-content .hero-title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: none !important;
+}
+
+.hero .hero-content .hero-title span {
+  color: #E9425B !important;
+  -webkit-text-fill-color: #E9425B !important;
+  background: none !important;
+}
