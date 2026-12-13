@@ -1,36 +1,63 @@
 
 import React from "react";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { Link } from "react-router-dom";
 import WhyChooseUs from "./WhyChooseUs";
 
 function About() {
-  const features = [
-    "Solutions for shops and offices",
-    "Professional installation assistance",
-    "Reliable repair and maintenance",
-    "Customer-focused service"
-  ];
-
   return (
     <>
-      <section className="about section reveal" id="about">
-        <div className="section-tag">ABOUT OUR BUSINESS</div>
-        <h2>Security Solutions You Can Trust</h2>
+      <section className="about-editorial">
+        <div className="about-editorial-container">
 
-        <p className="section-description">
-          PR Security System provides CCTV installation, repair
-          and surveillance setup services. We help commercial
-          customers improve the security of their workplaces
-          with practical security solutions.
-        </p>
+          <div className="about-editorial-image">
+            <img
+              src="/projects/cctv-installation.jpg"
+              alt="Professional CCTV surveillance installation"
+            />
 
-        <div className="feature-grid">
-          {features.map((feature) => (
-            <div className="feature" key={feature}>
-              <CheckCircle2 size={20} />
-              <span>{feature}</span>
+            <div className="about-image-caption">
+              <ShieldCheck size={20} />
+              <span>Security starts with the right protection.</span>
             </div>
-          ))}
+          </div>
+
+          <div className="about-editorial-content">
+            <span className="about-eyebrow">
+              WHO WE ARE
+            </span>
+
+            <h1>
+              Your Safety.
+              <br />
+              <span>Our Commitment.</span>
+            </h1>
+
+            <div className="about-accent-line"></div>
+
+            <p>
+              At PR Security System, we believe every space
+              deserves to feel safe. We provide practical CCTV
+              and surveillance solutions that help protect
+              businesses, workplaces and everyday spaces.
+            </p>
+
+            <div className="about-service-label">
+              WHAT WE DO
+            </div>
+
+            <div className="about-service-tags">
+              <span>CCTV Installation</span>
+              <span>Repair & Maintenance</span>
+              <span>DVR & NVR Setup</span>
+            </div>
+
+            <Link to="/contact" className="about-contact-link">
+              Let's Secure Your Space
+              <ArrowUpRight size={19} />
+            </Link>
+          </div>
+
         </div>
       </section>
 

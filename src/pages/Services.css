@@ -1,0 +1,147 @@
+
+.services-page {
+  background: #101d33;
+  padding: 85px 7%;
+  color: #fff;
+  min-height: 100vh;
+}
+
+.services-heading {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 55px;
+}
+
+.services-heading h2 {
+  color: #fff;
+  font-size: clamp(30px, 4vw, 44px);
+  margin: 18px 0;
+}
+
+.services-heading p {
+  color: #c5d0df;
+  line-height: 1.8;
+}
+
+.services-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.services-item {
+  background: #142b45;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.services-item:hover {
+  transform: translateY(-8px);
+  border-color: #c93446;
+}
+
+.services-image-wrap {
+  height: 250px;
+  position: relative;
+  overflow: hidden;
+}
+
+.services-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.services-item:hover .services-image-wrap img {
+  transform: scale(1.06);
+}
+
+.services-number {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: #c93446;
+  color: #fff;
+  padding: 8px 13px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.services-item-content {
+  padding: 25px;
+}
+
+.services-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #c93446;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  margin-bottom: 18px;
+}
+
+.services-item-content h3 {
+  color: #fff;
+  font-size: 21px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+
+.services-item-content p {
+  color: #c5d0df;
+  font-size: 14px;
+  line-height: 1.8;
+  min-height: 76px;
+  text-align: left;
+}
+
+.services-card-footer {
+  border-top: 1px solid rgba(255,255,255,0.12);
+  margin-top: 20px;
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.services-card-footer span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #d4deea;
+  font-size: 12px;
+}
+
+.services-card-footer span svg {
+  color: #f05b70;
+}
+
+.services-enquire-btn {
+  background: #c93446;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 11px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+}
+
+.services-enquire-btn:hover {
+  background: #e34a5d;
+}

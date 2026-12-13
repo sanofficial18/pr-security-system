@@ -1,0 +1,236 @@
+
+.projects-page {
+  min-height: 100vh;
+  padding: 85px 6%;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 85% 10%, rgba(35, 91, 135, 0.25), transparent 32%),
+    linear-gradient(135deg, #0b192c, #102b49 60%, #0b1c30);
+}
+
+.projects-container {
+  max-width: 1450px;
+  margin: 0 auto;
+}
+
+.projects-heading {
+  max-width: 760px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.projects-tag {
+  display: inline-block;
+  color: #ff687b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.projects-heading h1 {
+  color: #ffffff;
+  font-size: clamp(34px, 4vw, 55px);
+  line-height: 1.15;
+  font-weight: 800;
+  margin: 0 0 20px;
+}
+
+.projects-heading h1 span {
+  color: #f05268;
+}
+
+.projects-heading p {
+  color: #c5d0df;
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.project-card {
+  overflow: hidden;
+  border: 1px solid rgba(177, 204, 228, 0.2);
+  border-radius: 16px;
+  background: #132b45;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  transition: transform 0.35s ease, border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-9px);
+  border-color: rgba(240, 82, 104, 0.7);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.32);
+}
+
+.project-image {
+  height: 245px;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.08);
+}
+
+.project-number {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  padding: 8px 12px;
+  border-radius: 5px;
+  background: #d93650;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.project-image-shade {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(5, 17, 31, 0.7));
+  pointer-events: none;
+}
+
+.project-info {
+  padding: 25px;
+}
+
+.project-info h2 {
+  color: #ffffff;
+  font-size: 21px;
+  margin: 0 0 12px;
+  line-height: 1.35;
+}
+
+.project-info p {
+  color: #b8c7d8;
+  font-size: 14px;
+  line-height: 1.8;
+  min-height: 76px;
+  margin: 0 0 22px;
+}
+
+.project-enquiry {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #ff687b;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: gap 0.25s ease, color 0.25s ease;
+}
+
+.project-enquiry:hover {
+  gap: 18px;
+  color: #ffffff;
+}
+
+.project-enquiry span {
+  font-size: 19px;
+}
+
+.projects-bottom {
+  margin-top: 65px;
+  padding: 35px 40px;
+  border: 1px solid rgba(177, 204, 228, 0.2);
+  border-radius: 15px;
+  background: linear-gradient(110deg, #142e4b, #1a3857);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.projects-bottom .projects-tag {
+  margin-bottom: 10px;
+}
+
+.projects-bottom h2 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  color: #ffffff;
+}
+
+.projects-bottom p {
+  margin: 0;
+  color: #c5d0df;
+  line-height: 1.7;
+}
+
+.projects-bottom > a {
+  flex-shrink: 0;
+  padding: 15px 25px;
+  border-radius: 7px;
+  background: #d93650;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.projects-bottom > a:hover {
+  background: #f05268;
+  transform: translateY(-3px);
+}
+
+.projects-bottom > a span {
+  margin-left: 10px;
+}
+
+@media (max-width: 950px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .projects-page {
+    padding: 65px 5%;
+  }
+
+  .projects-heading {
+    margin-bottom: 35px;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .project-image {
+    height: 230px;
+  }
+
+  .project-info p {
+    min-height: auto;
+  }
+
+  .projects-bottom {
+    padding: 28px 22px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .projects-bottom h2 {
+    font-size: 24px;
+  }
+}

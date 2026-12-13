@@ -1,33 +1,37 @@
 
 .packages-section {
+  position: relative;
   padding: 90px 7%;
-  background: #f1f5f9;
+  background: linear-gradient(120deg, #0b1b30, #142f49);
   text-align: center;
+  overflow: hidden;
 }
 
 .packages-container {
-  max-width: 1150px;
+  max-width: 1200px;
   margin: auto;
+  position: relative;
+  z-index: 1;
 }
 
 .packages-tag {
-  color: #d9233f;
+  color: #ff7185;
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 2.5px;
 }
 
 .packages-section h2 {
-  color: #142b4d;
-  font-size: 36px;
+  color: #ffffff;
+  font-size: 38px;
   margin: 15px 0;
 }
 
 .packages-description {
-  color: #64748b;
+  color: #c1ccda;
   max-width: 650px;
-  margin: 0 auto 45px;
-  line-height: 1.7;
+  margin: 0 auto 55px;
+  line-height: 1.8;
 }
 
 .packages-grid {
@@ -40,70 +44,81 @@
 .package-card {
   position: relative;
   overflow: visible;
-  background: white;
-  padding: 35px 25px;
-  border-radius: 15px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 8px 25px rgba(15, 35, 65, 0.05);
+  background: rgba(255, 255, 255, 0.07);
+  padding: 38px 28px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
   text-align: left;
-  transition: 0.3s ease;
+  transition: transform 0.35s ease, border-color 0.35s ease,
+              box-shadow 0.35s ease;
+  display: flex;
+  flex-direction: column;
 }
 
 .package-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 15px 35px rgba(15, 35, 65, 0.12);
+  transform: translateY(-9px);
+  border-color: #f05b72;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
 }
 
 .package-card.popular {
-  border: 2px solid #d9233f;
+  border: 1px solid #ed526b;
+  background: linear-gradient(
+    145deg,
+    rgba(201, 52, 70, 0.17),
+    rgba(255, 255, 255, 0.08)
+  );
 }
 
 .popular-label {
   position: absolute;
-  top: -13px;
+  top: -14px;
   left: 50%;
   transform: translateX(-50%);
-  background: #d9233f;
+  background: #d93650;
   color: white;
-  padding: 6px 17px;
+  padding: 7px 19px;
   border-radius: 20px;
   font-size: 11px;
   font-weight: 700;
+  letter-spacing: 1px;
   white-space: nowrap;
 }
 
 .package-icon {
-  width: 58px;
-  height: 58px;
+  width: 64px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fff0f2;
-  color: #d9233f;
-  border-radius: 12px;
-  margin-bottom: 22px;
+  background: rgba(240, 91, 114, 0.13);
+  color: #ff7185;
+  border: 1px solid rgba(240, 91, 114, 0.2);
+  border-radius: 15px;
+  margin-bottom: 24px;
 }
 
 .package-card h3 {
-  color: #142b4d;
-  font-size: 23px;
+  color: #ffffff;
+  font-size: 24px;
   margin-bottom: 8px;
 }
 
 .package-subtitle {
-  color: #64748b;
+  color: #b8c6d7;
   font-size: 14px;
   min-height: 22px;
 }
 
 .package-card h4 {
-  color: #142b4d;
+  color: #ffffff;
   margin-top: 25px;
-  font-size: 19px;
+  font-size: 20px;
 }
 
 .package-price {
-  color: #d9233f;
+  color: #ff7185;
   font-weight: 700;
   margin: 12px 0 25px;
 }
@@ -112,30 +127,31 @@
   list-style: none;
   padding: 0;
   margin: 0 0 28px;
+  flex: 1;
 }
 
 .package-card li {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  color: #475569;
+  gap: 11px;
+  color: #d0d9e5;
   font-size: 14px;
-  margin-bottom: 15px;
-  line-height: 1.5;
+  margin-bottom: 17px;
+  line-height: 1.6;
 }
 
 .package-card li svg {
-  color: #16a34a;
+  color: #4ade80;
   flex-shrink: 0;
 }
 
 .package-button {
   width: 100%;
-  padding: 14px;
-  background: #142b4d;
+  padding: 15px;
+  background: #d93650;
   color: white;
-  border: none;
-  border-radius: 7px;
+  border: 1px solid #d93650;
+  border-radius: 9px;
   font-size: 15px;
   font-weight: 600;
   display: flex;
@@ -146,16 +162,16 @@
   transition: 0.3s ease;
 }
 
-.popular .package-button,
 .package-button:hover {
-  background: #d9233f;
+  background: #b92540;
+  transform: translateY(-2px);
 }
 
 .packages-note {
-  color: #64748b;
+  color: #aebed0;
   font-size: 13px;
-  line-height: 1.6;
-  margin: 35px auto 0;
+  line-height: 1.8;
+  margin: 40px auto 0;
   max-width: 700px;
 }
 
@@ -170,12 +186,104 @@
     padding: 65px 5%;
   }
 
-  .packages-section h2 {
-    font-size: 28px;
-  }
+ .packages-section h2 {
+  color: #ffffff;
+  font-size: 36px;
+  margin: 15px 0;
+}
 
   .packages-grid {
     grid-template-columns: 1fr;
     gap: 30px;
   }
+
+  .package-card {
+    padding: 32px 23px;
+  }
+}
+
+
+/* Fix text visibility on the dark Packages page */
+
+.packages-section .packages-container > h2 {
+  color: #ffffff !important;
+}
+
+.packages-section .package-card h3,
+.packages-section 
+.package-card h4 {
+  color: #ffffff;
+  margin-top: 25px;
+  font-size: 19px;
+}
+
+.packages-section .package-card .package-subtitle {
+  color: #c1ccda !important;
+}
+
+.packages-section .package-card .package-price {
+  color: #ff7185 !important;
+}
+
+.packages-section .package-card li {
+  color: #e0e8f2 !important;
+}
+
+.packages-section .packages-description,
+.packages-section .packages-note {
+  color: #c1ccda !important;
+}
+
+
+/* FINAL FIX: Force white text on package headings */
+
+.packages-section h2,
+.packages-section .packages-container h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.packages-section .package-card h3,
+.packages-section .package-card h4 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Ensure camera count is white */
+.packages-section .package-card h4 {
+  color: #ffffff !important;
+}
+
+/* Keep package descriptions readable */
+.packages-section .package-card p {
+  color: #cbd5e1;
+}
+
+.packages-section .package-card .package-price {
+  color: #ff7185 !important;
+}
+
+/* Force readable text on the dark Packages section */
+.packages-section .packages-container > h2 {
+  color: #ffffff !important;
+}
+
+.packages-section .package-card h4 {
+  color: #ffffff !important;
+}
+
+.packages-section .package-card h3 {
+  color: #ffffff !important;
+}
+
+.package-camera-count strong {
+  color: #ffffff !important;
+}
+
+.package-camera-count span {
+  color: #ffffff !important;
+}
+
+.package-camera-count {
+  color: #ffffff !important;
 }
