@@ -16,7 +16,7 @@ function Reviews() {
   };
 
   return (
-    <section className="reviews-section" id="reviews">
+    <section className="reviews-section reveal" id="reviews">
       <div className="reviews-container">
 
         <span className="reviews-tag">

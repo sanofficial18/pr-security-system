@@ -24,6 +24,7 @@ import Reviews from "./components/Reviews";
 import Packages from "./components/Packages";
 import FAQ from "./components/FAQ";
 import WhyChooseUs from "./components/WhyChooseUs";
+import Preloader from "./components/Preloader";
 
 const phone = "8591551921";
 const whatsapp = "918591551921";
@@ -43,6 +44,30 @@ function App() {
   return () => {
     window.removeEventListener("scroll", handleScroll);
   };
+}, []);
+
+
+useEffect(() => {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        } else {
+          entry.target.classList.remove("show");
+        }
+      });
+    },
+    {
+      threshold: 0.15,
+    }
+  );
+
+  const elements = document.querySelectorAll(".reveal");
+
+  elements.forEach((element) => observer.observe(element));
+
+  return () => observer.disconnect();
 }, []);
 
   const services = [
@@ -119,8 +144,10 @@ function App() {
       };
 
 
-  return (
+    return (
     <div className="website">
+
+      <Preloader />
 
       {/* NAVBAR */}
       <header className="navbar">
@@ -239,7 +266,7 @@ function App() {
       </section>
 
       {/* ABOUT SECTION */}
-      <section className="about section" id="about">
+      <section className="about section reveal" id="about">
         <div className="section-tag">ABOUT OUR BUSINESS</div>
         <h2>Security Solutions You Can Trust</h2>
         <p className="section-description">
@@ -263,7 +290,7 @@ function App() {
     <WhyChooseUs />
 
       {/* SERVICES SECTION */}
-      <section className="services section" id="services">
+      <section className="services section reveal" id="services">
         <div className="section-tag">WHAT WE DO</div>
         <h2>Our Services</h2>
         <p className="section-description">
@@ -291,7 +318,7 @@ function App() {
       </section>
 
       {/* PROJECTS GALLERY */}
-      <section className="projects-section" id="projects">
+      <section className="projects-section reveal" id="projects">
         <div className="projects-container">
 
           <div className="projects-heading">
@@ -408,12 +435,12 @@ function App() {
       {/* CCTV PACKAGES */}
         <Packages />
 
-      <FAQ />
-        <section className="enquiry-section" id="quote"></section>
+      {/* FAQ SECTION */}
+        <FAQ />
 
 
       {/* CUSTOMER ENQUIRY FORM */}
-      <section className="enquiry-section" id="quote">
+      <section className="enquiry-section reveal" id="quote">
         <div className="enquiry-container">
 
           <div className="enquiry-heading">
@@ -533,7 +560,7 @@ function App() {
 
 
       {/* GOOGLE MAPS LOCATION */}
-      <section className="location-section" id="location">
+      <section className="location-section reveal" id="location">
         <div className="location-container">
 
           <div className="location-heading">
@@ -589,7 +616,7 @@ function App() {
 
 
       {/* CONTACT SECTION */}
-      <section className="contact section" id="contact">
+      <section className="contact section reveal" id="contact">
         <div className="contact-content">
           <div className="section-tag">GET IN TOUCH</div>
           <h2>Let's Secure Your Business.</h2>

@@ -54,7 +54,7 @@ function FAQ() {
   };
 
   return (
-    <section className="faq-section" id="faq">
+    <section className="faq-section reveal" id="faq">
       <div className="faq-container">
         <div className="faq-heading">
           <span className="faq-tag">GOT QUESTIONS?</span>

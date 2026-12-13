@@ -37,7 +37,7 @@ const features = [
 
 function WhyChooseUs() {
   return (
-    <section className="why-section" id="why-choose-us">
+    <section className="why-section reveal" id="why-choose-us">
       <div className="why-container">
 
         <div className="why-heading">

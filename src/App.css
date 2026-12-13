@@ -1480,3 +1480,222 @@ html {
     padding: 18px;
   }
 }
+/* PREMIUM CARD ANIMATIONS */
+
+.service-card,
+.project-card,
+.about .feature,
+.package-card,
+.review-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+@media (hover: hover) {
+  .service-card:hover,
+  .project-card:hover,
+  .about .feature:hover,
+  .package-card:hover,
+  .review-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 18px 40px rgba(16, 29, 51, 0.12);
+  }
+}
+
+.project-image img {
+  transition: transform 0.5s ease;
+}
+
+@media (hover: hover) {
+  .project-card:hover .project-image img {
+    transform: scale(1.06);
+  }
+}
+
+/* SCROLL REVEAL ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* STAGGERED CARD ANIMATIONS */
+
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Services */
+.reveal.show .service-card {
+  animation: cardReveal 0.7s ease both;
+}
+
+.reveal.show .service-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.reveal.show .service-card:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.reveal.show .service-card:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Projects */
+.reveal.show .project-card {
+  animation: cardReveal 0.7s ease both;
+}
+
+.reveal.show .project-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.reveal.show .project-card:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.reveal.show .project-card:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Why Choose Us */
+.reveal.show .why-card {
+  animation: cardReveal 0.7s ease both;
+}
+
+.reveal.show .why-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.reveal.show .why-card:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.reveal.show .why-card:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.reveal.show .why-card:nth-child(4) {
+  animation-delay: 0.55s;
+}
+
+/* Packages */
+.reveal.show .package-card {
+  animation: cardReveal 0.7s ease both;
+}
+
+.reveal.show .package-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.reveal.show .package-card:nth-child(2) {
+  animation-delay: 0.25s;
+}
+
+.reveal.show .package-card:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* FAQ */
+.reveal.show .faq-item {
+  animation: cardReveal 0.7s ease both;
+}
+
+.reveal.show .faq-item:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.reveal.show .faq-item:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.reveal.show .faq-item:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.reveal.show .faq-item:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.reveal.show .faq-item:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.reveal.show .faq-item:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+.reveal.show .faq-item:nth-child(7) {
+  animation-delay: 0.7s;
+}
+
+.reveal.show .faq-item:nth-child(8) {
+  animation-delay: 0.8s;
+}
+
+
+
+/* PREMIUM BUTTON HOVER EFFECTS */
+
+button,
+.btn,
+.primary-btn,
+.secondary-btn,
+.whatsapp-btn {
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease,
+              background-color 0.3s ease;
+}
+
+button:hover,
+.btn:hover,
+.primary-btn:hover,
+.secondary-btn:hover,
+.whatsapp-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(16, 29, 51, 0.16);
+}
+
+button:active,
+.btn:active,
+.primary-btn:active,
+.secondary-btn:active,
+.whatsapp-btn:active {
+  transform: translateY(0);
+}
+
+
+/* PREMIUM CARD HOVER EFFECTS */
+
+.service-card,
+.project-card,
+.why-card,
+.package-card {
+  transition: transform 0.35s ease,
+              box-shadow 0.35s ease,
+              border-color 0.35s ease;
+}
+
+.service-card:hover,
+.project-card:hover,
+.why-card:hover,
+.package-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 14px 35px rgba(16, 29, 51, 0.12);
+  border-color: rgba(201, 52, 70, 0.35);
+}

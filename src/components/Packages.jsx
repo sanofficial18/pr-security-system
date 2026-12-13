@@ -54,7 +54,7 @@ function Packages() {
   };
 
   return (
-    <section className="packages-section" id="packages">
+    <section className="packages-section reveal" id="packages">
       <div className="packages-container">
 
         <span className="packages-tag">OUR CCTV PACKAGES</span>
