@@ -1431,3 +1431,52 @@ html {
   flex-shrink: 0;
   color: var(--accent);
 }
+
+/* MOBILE LAYOUT FIX */
+@media (max-width: 600px) {
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 60px 7%;
+    gap: 35px;
+    text-align: center;
+    min-height: auto;
+  }
+
+  .hero-content {
+    width: 100%;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 10vw, 48px);
+    letter-spacing: -1px;
+    line-height: 1.12;
+  }
+
+  .hero-content > p {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .hero-visual {
+    width: 100%;
+    min-height: auto;
+  }
+
+  .surveillance-image-wrap {
+    max-width: 100%;
+  }
+
+  .about {
+    padding: 65px 6%;
+  }
+
+  .about .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .about .feature {
+    padding: 18px;
+  }
+}
