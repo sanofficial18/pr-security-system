@@ -14,6 +14,7 @@ import Reviews from "./pages/Reviews";
 import FAQ from "./pages/FAQ";
 import Contact from "./pages/Contact";
 import Preloader from "./pages/Preloader";
+import CostCalculator from "./pages/CostCalculator";
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -28,6 +29,7 @@ function App() {
     { label: "Reviews", path: "/reviews" },
     { label: "Packages", path: "/packages" },
     { label: "FAQ", path: "/faq" },
+    { label: "Cost Calculator", path: "/calculator" },
     { label: "Contact", path: "/contact" },
   ];
 
@@ -113,6 +115,7 @@ function App() {
             </Link>
           ))}
         </nav>
+    
 
         <Link to="/contact#quote" className="nav-cta" onClick={closeMenu}>
           Get a Quote
@@ -129,7 +132,12 @@ function App() {
           <Route path="/reviews" element={<Reviews />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/calculator" element={<CostCalculator />} />
           <Route path="*" element={<Home />} />
+          <Route
+            path="/calculator"
+            element={<CostCalculator />}
+          />
         </Routes>
       </main>
 

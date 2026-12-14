@@ -145,3 +145,132 @@
 .services-enquire-btn:hover {
   background: #e34a5d;
 }
+
+
+/* ================================
+   SERVICES PAGE - RESPONSIVE DESIGN
+================================ */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .services-page {
+    padding: 70px 5%;
+  }
+
+  .services-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .services-image-wrap {
+    height: 220px;
+  }
+
+  .services-item-content {
+    padding: 22px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 600px) {
+  .services-page {
+    padding: 55px 5%;
+    min-height: auto;
+  }
+
+  .services-heading {
+    margin-bottom: 32px;
+  }
+
+  .services-heading h2 {
+    font-size: 29px;
+    line-height: 1.25;
+    margin: 14px 0;
+  }
+
+  .services-heading p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .services-card-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .services-item {
+    width: 100%;
+    border-radius: 14px;
+  }
+
+  .services-image-wrap {
+    height: 210px;
+  }
+
+  .services-item-content {
+    padding: 20px;
+  }
+
+  .services-icon {
+    width: 43px;
+    height: 43px;
+    margin-bottom: 14px;
+  }
+
+  .services-item-content h3 {
+    font-size: 19px;
+    line-height: 1.4;
+  }
+
+  .services-item-content p {
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: auto;
+  }
+
+  .services-card-footer {
+    margin-top: 17px;
+    padding-top: 15px;
+    gap: 14px;
+  }
+
+  .services-card-footer span {
+    font-size: 12px;
+  }
+
+  .services-enquire-btn {
+    padding: 10px 15px;
+    font-size: 13px;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 380px) {
+  .services-page {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+
+  .services-image-wrap {
+    height: 180px;
+  }
+
+  .services-item-content {
+    padding: 16px;
+  }
+
+  .services-item-content h3 {
+    font-size: 18px;
+  }
+
+  .services-card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .services-enquire-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
